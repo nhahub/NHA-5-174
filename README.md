@@ -27,32 +27,24 @@ Qini, AUUC and uplift@k with bootstrap confidence intervals, against a response-
 | 3. Requirements Gathering | [PDF](docs/03_Requirements_Gathering.pdf) · [Word](docs/03_Requirements_Gathering.docx) |
 | 4. System Analysis and Design | [PDF](docs/04_System_Analysis_and_Design.pdf) · [Word](docs/04_System_Analysis_and_Design.docx) |
 | 5. Implementation (due 30 Nov 2026) | [Source code](source/) · [Development repository](https://github.com/mahmoud-nadeem/netlift) |
+| 6. Final Report, Testing and User Manual | [PDF](docs/06_Final_Report_Testing_and_User_Manual.pdf) · [Word](docs/06_Final_Report_Testing_and_User_Manual.docx) · [Infographic](docs/NetLift-Infographic.png) |
 
-## Phase 5: the source snapshot
+Development repository: [mahmoud-nadeem/netlift](https://github.com/mahmoud-nadeem/netlift).
 
-`source/` is a snapshot of the development repository,
-[mahmoud-nadeem/netlift](https://github.com/mahmoud-nadeem/netlift), taken on 1 Dec 2026: `main`
-at `1a63079`, with three pull requests that were still in review merged locally, in this order:
+**The locked test split is opened once, on Sun 6 Dec 2026 (T70), and the final report is updated
+after it.** Until then every reported result is on the validation split.
 
-- [#122](https://github.com/mahmoud-nadeem/netlift/pull/122): T57, the uplift-model search, the
-  champion and the champion–challenger table (`e12ae5e`, with `main` merged in);
-- [#131](https://github.com/mahmoud-nadeem/netlift/pull/131): T55/T59, the decision layer, the
-  scoring service against the champion, and Docker Compose (`a04b0f4`);
-- [#133](https://github.com/mahmoud-nadeem/netlift/pull/133): T67, the README (`76f0328`).
+## Source code
 
-The five CI checks pass on the merged snapshot (612 tests).
+`source/` is the development repository's `main` at
+[`2d8d1df`](https://github.com/mahmoud-nadeem/netlift/commit/2d8d1df), added on 5 Dec 2026 as a
+git subtree with its full history: 64 commits by all five members. The five CI checks run on every
+pull request there before it can merge.
 
-Still in review in the development repository:
-
-- #122, #131 and #133, above;
-- [#135](https://github.com/mahmoud-nadeem/netlift/pull/135): T44, the K1 comparison (not in the
-  snapshot: its numbers predate the tie-aware uplift@k fix);
-- [#136](https://github.com/mahmoud-nadeem/netlift/pull/136): T70, the procedure for opening the
-  locked test split (not in the snapshot).
-
-The snapshot holds code, configuration, tests, documents and reports only. It holds no data, no
-trained model, no MLflow store and no archives. One change from the source: the output of the
-Hillstrom notebook's `head()` cell is cleared, because it shows dataset rows. The datasets are
-downloaded with `src/netlift/data/download.py` (see `source/README.md`).
+It holds code, configuration, tests, documents and reports. It holds no data files, no trained
+model, no MLflow store and no archives; the datasets are downloaded with
+`src/netlift/data/download.py` (see `source/README.md`). One notebook,
+`notebooks/01_hillstrom_exploration.ipynb`, shows the first five rows of the public Hillstrom
+dataset in a cell output; a pull request in the development repository clears it.
 
 The documents and source code for the later phases are added here according to the DEPI schedule.
