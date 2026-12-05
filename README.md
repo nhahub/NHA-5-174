@@ -1,34 +1,29 @@
 <div align="center">
 
-# NetLift
+<img src="docs/assets/netlift-header.svg" alt="NetLift: A Causal Decision System for Incremental Profit Optimization" width="100%">
 
-### A Causal Decision System for Incremental Profit Optimization
+<br>
 
-**Spend the campaign budget on the customers the offer actually persuades, and say so only when the evidence holds.**
+[![CI](https://img.shields.io/github/actions/workflow/status/mahmoud-nadeem/netlift/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/mahmoud-nadeem/netlift/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-872-1E7A68?style=for-the-badge&logo=pytest&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.12-13233A?style=for-the-badge&logo=python&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-all_rights_reserved-C9671E?style=for-the-badge)
 
-[![CI](https://github.com/mahmoud-nadeem/netlift/actions/workflows/ci.yml/badge.svg)](https://github.com/mahmoud-nadeem/netlift/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/python-3.12-13233A)
-![Tests](https://img.shields.io/badge/tests-872-1E7A68)
-![MLflow](https://img.shields.io/badge/tracking-MLflow-0194E2)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
-![Docker Compose](https://img.shields.io/badge/deploy-Docker%20Compose-2496ED)
-![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-C9671E)
+[![Final report](https://img.shields.io/badge/📄_Final_report-PDF-13233A?style=flat-square)](docs/06_Final_Report_Testing_and_User_Manual.pdf)
+[![Presentation](https://img.shields.io/badge/🎞️_Presentation-PDF_·_PPTX-1E7A68?style=flat-square)](docs/06_Presentation.pdf)
+[![Infographic](https://img.shields.io/badge/🧭_Infographic-PNG-7FD6B8?style=flat-square)](docs/NetLift-Infographic.png)
+[![Source](https://img.shields.io/badge/💻_Source_code-source%2F-13233A?style=flat-square)](source/)
+[![Development repository](https://img.shields.io/badge/🛠️_Development-mahmoud--nadeem%2Fnetlift-1E7A68?style=flat-square)](https://github.com/mahmoud-nadeem/netlift)
 
-DEPI graduation project · Microsoft Machine Learning Engineer Track · Team NHA-5-174
+<br>
 
-<img src="docs/assets/netlift-overview.gif" alt="A walk through NetLift: the problem, the pipeline, the results, the decision layer, the profit example, the system and its tests" width="900">
-
-[Final report](docs/06_Final_Report_Testing_and_User_Manual.pdf) ·
-[Presentation](docs/06_Presentation.pdf) ·
-[Infographic](docs/NetLift-Infographic.png) ·
-[Source code](source/) ·
-[Development repository](https://github.com/mahmoud-nadeem/netlift)
+<img src="docs/assets/netlift-overview.gif" alt="A walk through NetLift: the problem, the pipeline, the results, the decision layer, the profit example, the system and its tests" width="88%">
 
 </div>
 
----
+<br>
 
-## The idea
+## 🎯 The idea
 
 A conventional campaign model asks *who is likely to buy?* and spends the budget on customers who would
 have bought anyway. NetLift asks *who buys **because** we contacted them?* It estimates each customer's
@@ -36,47 +31,60 @@ uplift (the conditional average treatment effect, on the intention-to-treat scal
 randomized experiments, Criteo-UPLIFT and Hillstrom MineThatData, and turns it into a decision with a
 reason:
 
-| ✅ Contact | ⛔ Suppress | ⏸️ No action |
-|---|---|---|
-| The decile's uplift interval is entirely above zero. | The interval is entirely below zero: the offer pushes these customers away. | The interval contains zero, or the decile has too few control conversions to tell. |
+<table>
+<tr>
+<td width="33%" align="center"><h3>✅ Contact</h3>The decile's uplift interval is entirely above zero.</td>
+<td width="33%" align="center"><h3>⛔ Suppress</h3>The interval is entirely below zero: the offer pushes these customers away.</td>
+<td width="33%" align="center"><h3>⏸️ No action</h3>The interval contains zero, or the decile has too few control conversions to tell.</td>
+</tr>
+</table>
 
 Every number carries a 95% interval from a bootstrap resampled within treatment arms. Accuracy, F1 and
 ROC-AUC are not uplift measures, so NetLift reports Qini, AUUC and uplift@k.
 
-## The project on one page
+## 📊 At a glance
+
+<table>
+<tr>
+<td align="center" width="25%"><h2>13,979,592</h2>Criteo rows, plus 64,000 Hillstrom customers</td>
+<td align="center" width="25%"><h2>+0.115 pp</h2>the offer's average effect on conversion<br><sub>95% interval [+0.100, +0.131], validation</sub></td>
+<td align="center" width="25%"><h2>4 models</h2>compared on the same 1,000 paired resamples</td>
+<td align="center" width="25%"><h2>872 tests</h2>and 5 CI gates on every pull request</td>
+</tr>
+</table>
+
+## 🧭 The project on one page
 
 <div align="center">
-<img src="docs/NetLift-Infographic.png" alt="NetLift infographic" width="900">
+<img src="docs/NetLift-Infographic.png" alt="NetLift infographic" width="100%">
 </div>
 
-## At a glance
-
-| Number | What it means |
-|---|---|
-| **13,979,592** Criteo rows · **64,000** Hillstrom customers | two randomized marketing experiments; 60/20/20 split, test locked |
-| **+0.115 pp** [+0.100, +0.131] | the offer's average effect on conversion (Criteo, validation) |
-| **4 models · 1,000 paired resamples** | uplift forest (champion), T-learner, X-learner, tuned response model |
-| **872 tests · 5 CI gates** | lint, format, type check, tests and environment check on every pull request |
-
-## Results on the validation split
+## 📈 Results on the validation split
 
 | Model | Qini [95% interval] | uplift@20% | Qini minus the forest, paired |
 |---|---|---|---|
-| Uplift forest (champion) | 0.158 [0.128, 0.190] | 0.00437 | reference |
+| 🌲 Uplift forest (champion) | 0.158 [0.128, 0.190] | 0.00437 | reference |
 | T-learner | 0.175 [0.145, 0.205] | 0.00480 | +0.017 [+0.004, +0.029] |
 | X-learner | 0.193 [0.163, 0.224] | 0.00499 | +0.035 [+0.018, +0.052] |
 | Response model | 0.183 [0.154, 0.215] | 0.00489 | +0.025 [+0.015, +0.034] |
 
-- **Every model ranks customers better than random:** every Qini interval is above zero.
-- **The champion was chosen by a rule fixed before any result** (out-of-fold Qini inside the training
-  split, ADR 0006). On validation it ranks below every challenger. It was kept, because switching after
-  seeing validation would make every validation number optimistic. The locked test settles it.
-- **On Criteo, uplift targeting is not distinguishable from a tuned response model:** at the top 20%
-  (559,183 customers) the T-learner minus the response model is **−46.5 [−150.1, +71.2]** incremental
-  conversions (K1). The decision layer's value shows when contacts are costly, because it contacts fewer
-  customers.
+> [!NOTE]
+> **Three findings, stated with their intervals.**
+> 1. **Every model ranks customers better than random:** every Qini interval is above zero.
+> 2. **The champion was chosen by a rule fixed before any result** (out-of-fold Qini inside the training
+>    split, ADR 0006). On validation it ranks below every challenger. It was kept, because switching after
+>    seeing validation would make every validation number optimistic. The locked test settles it.
+> 3. **On Criteo, uplift targeting is not distinguishable from a tuned response model:** at the top 20%
+>    (559,183 customers) the T-learner minus the response model is **−46.5 [−150.1, +71.2]** incremental
+>    conversions (K1). The decision layer's value shows when contacts are costly, because it contacts
+>    fewer customers.
 
-## How it works
+> [!IMPORTANT]
+> **The locked test split is opened once, on Sun 6 Dec 2026 (T70). Its result will be added here as a
+> separate, dated addendum; the documents submitted on 5 Dec are not changed.** Until then every
+> reported result is on the validation split.
+
+## ⚙️ How it works
 
 ```mermaid
 flowchart LR
@@ -95,7 +103,26 @@ flowchart LR
     class G,H serve
 ```
 
-## Documents (DEPI phases 1 to 6)
+## 🧰 Built with
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![LightGBM](https://img.shields.io/badge/LightGBM-2E7D32?style=for-the-badge)
+![causalml](https://img.shields.io/badge/causalml-13233A?style=for-the-badge)
+![scikit-uplift](https://img.shields.io/badge/scikit--uplift-1E7A68?style=for-the-badge)
+![Optuna](https://img.shields.io/badge/Optuna-2C5F8A?style=for-the-badge)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
+</div>
+
+## 📚 Documents (DEPI phases 1 to 6)
 
 | Phase | Document |
 |---|---|
@@ -106,28 +133,26 @@ flowchart LR
 | 5. Implementation (due 30 Nov 2026) | [Source code](source/) · [Development repository](https://github.com/mahmoud-nadeem/netlift) |
 | 6. Final Report, Testing and User Manual | [PDF](docs/06_Final_Report_Testing_and_User_Manual.pdf) · [Word](docs/06_Final_Report_Testing_and_User_Manual.docx) · [Infographic](docs/NetLift-Infographic.png) · [Presentation PDF](docs/06_Presentation.pdf) · [PowerPoint](docs/06_Presentation.pptx) |
 
-**The locked test split is opened once, on Sun 6 Dec 2026 (T70). Its result will be added here as a
-separate, dated addendum; the documents submitted on 5 Dec are not changed.** Until then every reported
-result is on the validation split.
-
-## Run it
+## 🚀 Run it
 
 From `source/`, with Docker Desktop:
 
 ```powershell
 cd source
-docker compose up --build    # the API on :8000, the dashboard on :8501, the planning website at http://127.0.0.1:8000/
+docker compose up --build
 ```
 
-Without a trained model the API serves clearly labelled mock responses. To serve the real champion,
-download it from the [`champion-v1` release](https://github.com/mahmoud-nadeem/netlift/releases/tag/champion-v1)
-and follow the steps in the source README.
+- **The API** runs on http://127.0.0.1:8000, with interactive docs at `/docs`, and **the planning website** at `/`.
+- **The dashboard** runs on http://localhost:8501.
+- **Without a trained model** the API serves clearly labelled mock responses. To serve the real champion,
+  download it from the [`champion-v1` release](https://github.com/mahmoud-nadeem/netlift/releases/tag/champion-v1)
+  and follow the steps in the source README.
 
 [`source/README.md`](source/README.md) is the full guide: system requirements, installation, getting the
 data, configuration, running the pipeline, the API and its endpoints, the dashboard, Docker Compose and
 the tests.
 
-## Source code
+## 🗂️ Source code
 
 `source/` is the development repository's `main` at
 [`595c0ef`](https://github.com/mahmoud-nadeem/netlift/commit/595c0ef) (5 Dec 2026), kept as a git
@@ -141,17 +166,19 @@ model, no MLflow store and no archives; the datasets are downloaded with
 `notebooks/01_hillstrom_exploration.ipynb`, shows the first five rows of the public Hillstrom
 dataset in a cell output; a pull request in the development repository clears it.
 
-## Team
+## 👥 Team
 
-| Member | Role |
-|---|---|
-| [Mahmoud Nadeem](https://github.com/mahmoud-nadeem) | Team leader; advanced models and experiment tracking |
-| [Aliaa Gomaa](https://github.com/aliaaelrefaey) | Data engineering and experiment validity |
-| [Mohammed Sherif](https://github.com/mohamedshrief44) | Uplift modelling core and dashboard |
-| [Ali Alaa](https://github.com/Ali-Alaa-Salah) | Evaluation, statistics and decision layer |
-| [Mazen Mahmoud](https://github.com/MazenSr) | MLOps, backend and deployment |
+<table>
+<tr>
+<td align="center" width="20%"><a href="https://github.com/mahmoud-nadeem"><img src="https://github.com/mahmoud-nadeem.png?size=160" width="96" alt="Mahmoud Nadeem"><br><b>Mahmoud Nadeem</b></a><br><sub>Team leader · advanced models and experiment tracking</sub></td>
+<td align="center" width="20%"><a href="https://github.com/aliaaelrefaey"><img src="https://github.com/aliaaelrefaey.png?size=160" width="96" alt="Aliaa Gomaa"><br><b>Aliaa Gomaa</b></a><br><sub>Data engineering and experiment validity</sub></td>
+<td align="center" width="20%"><a href="https://github.com/mohamedshrief44"><img src="https://github.com/mohamedshrief44.png?size=160" width="96" alt="Mohammed Sherif"><br><b>Mohammed Sherif</b></a><br><sub>Uplift modelling core and dashboard</sub></td>
+<td align="center" width="20%"><a href="https://github.com/Ali-Alaa-Salah"><img src="https://github.com/Ali-Alaa-Salah.png?size=160" width="96" alt="Ali Alaa"><br><b>Ali Alaa</b></a><br><sub>Evaluation, statistics and decision layer</sub></td>
+<td align="center" width="20%"><a href="https://github.com/MazenSr"><img src="https://github.com/MazenSr.png?size=160" width="96" alt="Mazen Mahmoud"><br><b>Mazen Mahmoud</b></a><br><sub>MLOps, backend and deployment</sub></td>
+</tr>
+</table>
 
-## Licence
+## 📄 Licence
 
 From 5 Dec 2026 the project is **all rights reserved**: see [LICENSE](LICENSE). The repository is public so
 that DEPI can evaluate it and readers can see the work, not for reuse. `source/` is the development
@@ -160,3 +187,5 @@ and its decile table are shared under CC BY-NC-SA 4.0, as the Criteo dataset's l
 datasets keep their own licences.
 
 This is the complete submission for phases 1 to 6, as of 5 Dec 2026.
+
+<img src="docs/assets/netlift-footer.svg" alt="Target the customers the offer moves, and say so only when the evidence holds." width="100%">
