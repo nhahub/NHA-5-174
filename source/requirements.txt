@@ -1,0 +1,61 @@
+# NetLift — runtime dependencies
+#
+# Python 3.12 is required. See docs/environment.md for why.
+# Versions are pinned exactly. Do not relax a pin without opening a PR
+# that explains what broke and records the new resolved set.
+#
+# Base numerical/runtime set resolved and verified on Python 3.12,
+# 20 September 2026. T45 API pins were added 4 November 2026 and must be
+# included in the next full Python 3.12 environment verification.
+# The pinned packages publish prebuilt Windows wheels for cp312; no C++
+# compiler is needed for this dependency set.
+
+# --- Core numerical stack ---
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pyarrow==25.0.1
+
+# --- Uplift modelling and causal inference ---
+scikit-uplift==0.5.1
+causalml==0.17.0
+statsmodels==0.15.0
+
+# --- Gradient boosting ---
+lightgbm==4.7.0
+xgboost==3.2.0
+
+# --- Explainability ---
+shap==0.51.0
+
+# --- Experiment tracking and hyperparameter search ---
+mlflow==3.16.1
+optuna==5.0.0
+
+# --- Visualisation ---
+matplotlib==3.11.2
+seaborn==0.13.2
+streamlit==1.67.0
+altair==6.3.0
+
+# --- API transport (T45) ---
+fastapi==0.128.2
+pydantic==2.13.5
+uvicorn==0.48.0
+
+# --- Scoring log (T60) ---
+SQLAlchemy==2.1.4
+
+# --- Configuration ---
+PyYAML==6.0.3
+python-dotenv==1.2.3
+
+# --- Notebook kernel ---
+ipykernel==7.3.0
+
+# --- Added later, not now ---
+# Deep learning (TARNet / Dragonnet)   -> milestone 5
+# azure-ai-ml                          -> milestone 6
+# Torch alone is over 2 GB. It is deliberately not installed until the
+# milestone that needs it.
