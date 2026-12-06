@@ -73,15 +73,15 @@ ROC-AUC are not uplift measures, so NetLift reports Qini, AUUC and uplift@k.
 > 1. **Every model ranks customers better than random:** every Qini interval is above zero.
 > 2. **The champion was chosen by a rule fixed before any result** (out-of-fold Qini inside the training
 >    split, ADR 0006). On validation it ranks below every challenger. It was kept, because switching after
->    seeing validation would make every validation number optimistic. The locked test settles it.
+>    seeing validation would make every validation number optimistic.
 > 3. **On Criteo, uplift targeting is not distinguishable from a tuned response model:** at the top 20%
 >    (559,183 customers) the T-learner minus the response model is **−46.5 [−150.1, +71.2]** incremental
 >    conversions (K1). The decision layer's value shows when contacts are costly, because it contacts
 >    fewer customers.
 
 > [!IMPORTANT]
-> **The locked test split is opened once, on Sun 6 Dec 2026 (T70). Its result will be added here as a
-> separate, dated addendum; the documents submitted on 5 Dec are not changed.** Until then every
+> **The locked test split was not opened.** The opening could not start by 18:00 on Sun 6 Dec 2026,
+> the latest start set in section 7.5 of the final report, so it stays locked this semester. Every
 > reported result is on the validation split.
 
 ## ⚙️ How it works
