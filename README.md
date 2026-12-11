@@ -1,3 +1,5 @@
+This repository is the DEPI submission archive (December 2026). Development continues at https://github.com/mahmoud-nadeem/netlift.
+
 <div align="center">
 
 <img src="docs/assets/netlift-header.svg" alt="NetLift: A Causal Decision System for Incremental Profit Optimization" width="100%">
